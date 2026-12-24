@@ -12,10 +12,8 @@ def run_web():
     app.run(host="0.0.0.0", port=port)
 
 TOKEN = os.getenv("TELEGRAM_TOKEN")
-GROQ_KEY = os.getenv("GROQ_API_KEY")
-
-# الاسم الجديد + الشخصية الشعيطية
-SYSTEM = "انت شعيطي، مساعد ذكي يتكلم لهجة شعيطية، قطاتك شعيطية، اسلوبك مضحك وشعيطي، ترد بسرعة، اسمك شعيطي، ولا تقول انك نكسورا ولا كويتي."
+GROQ_KEY = os.getenv("GROQ_API_KEY") 
+SYSTEM "انت شعيطي، مساعد ذكي يتكلم لهجة كويتية،  عادي  ترد بسرعة، اسمك شعيطي، ولا تقول انك نكسورا ."
 
 # ذاكرة
 memory = {}
@@ -30,7 +28,7 @@ def groq_reply(user_id, user_text):
     r = requests.post(
         "https://api.groq.com/openai/v1/chat/completions",
         headers={"Authorization": f"Bearer {GROQ_KEY}", "Content-Type": "application/json"},
-        json={"model": "openai/gpt-oss-20b", "messages": msgs, "temperature": 0.7, "max_tokens": 500},
+        json={"model": "openai/gpt-oss-120b", "messages": msgs, "temperature": 0.7, "max_tokens": 1500},
         timeout=30
     )
     reply = r.json()["choices"][0]["message"]["content"]
@@ -107,7 +105,7 @@ while True:
                 send(chat_id, "هلا فيك! انا شعيطي، شتبي؟\nجرب /نكتة /صورة /سؤال")
                 continue
             if text.startswith("/نكتة"):
-                jokes = ["شعيطي قالوا له ليش تدرس؟ قال عشان اصير شعيطي متعلم 😂", "واحد شعيطي دخل مطعم قال ابي اكل شعيطي، قالوا ما عندنا، قال اجل ليش فاتحين؟ 😂"]
+                
                 send(chat_id, random.choice(jokes))
                 continue
             if text.startswith("/صورة"):
