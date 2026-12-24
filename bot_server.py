@@ -1,5 +1,16 @@
 
 import os, requests, time, json
+from flask import Flask
+import threading
+app = Flask(__name__)
+@app.route("/")
+def home():
+    return "Bot is running"
+
+def run_web():
+    import os
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
 
 TOKEN = os.getenv("TELEGRAM_TOKEN")
 GROQ_KEY = os.getenv("GROQ_API_KEY")
@@ -41,7 +52,7 @@ try:
         print("تم مسح الرسايل القديمة", flush=True)
 except Exception as e:
     print("خطأ التنظيف:", e, flush=True)
-
+threading.Thread(target=run_web, daemon=True).start()
 while True:
     try:
         d = requests.get(f"https://api.telegram.org/bot{TOKEN}/getUpdates",
