@@ -18,7 +18,7 @@ def groq_reply(chat_id, user_text):
     r = session.post(
         GROQ_URL,
         headers={"Authorization": f"Bearer {GROQ_KEY}", "Content-Type": "application/json"},
-        json={"model": "llama-3.3-71b-versatile",
+        json={"model": "llama-3.3-120b-versatile",
  "messages": messages, "temperature": 0.7, "max_tokens": 1500},
         timeout=30,
     )
